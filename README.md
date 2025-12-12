@@ -14,18 +14,23 @@ Cette application Node.js + Express permet d'uploader un CV (PDF ou Word), de l'
 - **Classification automatique** : Organise les compétences techniques par catégories
 - **Export multiple** : Génération en PDF ou Word selon vos besoins
 - **Template HIGHFI** : Design professionnel avec charte graphique HIGHFI
+- **Rate Limiting** : Protection contre les abus (10 requêtes / 15 min par IP)
+- **Retry automatique** : Système de retry avec backoff exponentiel pour GPT-4
+- **Validation stricte** : Validation de la configuration et des données au démarrage
+- **Nettoyage automatique** : Suppression automatique des fichiers temporaires
 
 ## Structure du projet
 
 ```
 Boite-CV/
 ├── server/
-│   ├── app.js                          # Serveur Express principal
+│   ├── app.js                          # Serveur Express principal + rate limiting
+│   ├── validateConfig.js               # Validation configuration au démarrage
 │   ├── parseCvFile.js                  # Extraction texte PDF/Word
-│   ├── llm.js                          # Appel OpenAI GPT-4
+│   ├── llm.js                          # Appel OpenAI GPT-4 + retry logic
 │   ├── mapToTemplateStructure.js       # Normalisation données
 │   ├── generateHtmlFromTemplate.js     # Génération HTML
-│   ├── generatePdf.js                  # Génération PDF (Puppeteer)
+│   ├── generatePdf.js                  # Génération PDF (Puppeteer-core)
 │   ├── generateDocx.js                 # Génération Word
 │   └── template.html                   # Template HTML du CV
 ├── public/
@@ -148,20 +153,37 @@ Vérification de l'état de l'API.
 ## Technologies utilisées
 
 - **Backend:** Node.js, Express
-- **Upload:** Multer
+- **Upload:** Multer 2.x (version sécurisée)
 - **Parsing:** pdf-parse, mammoth
 - **IA:** OpenAI GPT-4 (gpt-4o)
-- **PDF:** Puppeteer
+- **PDF:** Puppeteer-core + Chrome système
 - **Word:** docx
 - **Frontend:** HTML5, CSS3, JavaScript (Vanilla)
+- **Sécurité:** express-rate-limit, validation stricte
 
-## Sécurité
+## Sécurité et Fiabilité
 
-- Validation des types de fichiers
-- Limitation de la taille des fichiers (10 MB max)
-- Suppression automatique des fichiers temporaires
-- Échappement HTML pour prévenir les injections
-- Anonymisation automatique des données personnelles
+### Mesures de sécurité
+- **Validation des fichiers** : Types et tailles (10 MB max)
+- **Rate limiting** : 10 requêtes / 15 minutes par IP
+- **Validation au démarrage** : Vérification de la clé OpenAI et configuration
+- **Échappement HTML** : Prévention des injections XSS
+- **Anonymisation** : Protection des données personnelles
+- **Nettoyage automatique** : Suppression fichiers > 1h toutes les 30 min
+
+### Améliorations de fiabilité
+- **Retry automatique** : 3 tentatives avec backoff exponentiel pour GPT-4
+- **Validation stricte** : Validation JSON et structure des données retournées
+- **Timeout configuré** : 2 minutes pour les appels GPT-4
+- **Gestion d'erreurs** : Messages d'erreur clairs et détaillés
+- **Chrome système** : Utilisation de Puppeteer-core avec détection automatique de Chrome
+- **Logs détaillés** : Suivi complet du processus de transformation
+
+### Dépendances sécurisées
+- ✅ **0 vulnérabilité** connue
+- Multer 2.x (correction des failles de Multer 1.x)
+- Puppeteer-core (pas de téléchargement automatique de Chrome)
+- Dépendances à jour (Express 4.21+, OpenAI 4.73+)
 
 ## Règles GPT-4
 

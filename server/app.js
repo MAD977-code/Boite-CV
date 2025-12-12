@@ -3,7 +3,12 @@ const multer = require('multer');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
+const rateLimit = require('express-rate-limit');
 require('dotenv').config();
+
+// Validation de la configuration au démarrage
+const validateConfig = require('./validateConfig');
+validateConfig();
 
 const parseCvFile = require('./parseCvFile');
 const analyzeCvWithGPT4 = require('./llm');
@@ -19,6 +24,19 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
+
+// Rate limiting pour prévenir les abus et contrôler les coûts OpenAI
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10, // Maximum 10 transformations par 15 minutes par IP
+  message: {
+    error: 'Trop de requêtes, veuillez réessayer dans 15 minutes',
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+app.use('/api/transform', apiLimiter);
 
 // Configuration Multer pour l'upload de fichiers
 const storage = multer.diskStorage({
@@ -147,6 +165,45 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+/**
+ * Nettoie les fichiers temporaires du dossier uploads
+ * Supprime les fichiers de plus de 1 heure
+ */
+function cleanUpOldFiles() {
+  const uploadsDir = path.join(__dirname, '../uploads');
+  const maxAge = 60 * 60 * 1000; // 1 heure en millisecondes
+
+  try {
+    const files = fs.readdirSync(uploadsDir);
+    let cleanedCount = 0;
+
+    files.forEach(file => {
+      if (file === '.gitkeep') return;
+
+      const filePath = path.join(uploadsDir, file);
+      const stats = fs.statSync(filePath);
+      const age = Date.now() - stats.mtimeMs;
+
+      if (age > maxAge) {
+        fs.unlinkSync(filePath);
+        cleanedCount++;
+      }
+    });
+
+    if (cleanedCount > 0) {
+      console.log(`🧹 ${cleanedCount} fichier(s) temporaire(s) supprimé(s)`);
+    }
+  } catch (error) {
+    console.error('Erreur lors du nettoyage des fichiers temporaires:', error.message);
+  }
+}
+
+// Nettoyage au démarrage
+cleanUpOldFiles();
+
+// Nettoyage automatique toutes les 30 minutes
+setInterval(cleanUpOldFiles, 30 * 60 * 1000);
+
 // Démarrage du serveur
 app.listen(PORT, () => {
   console.log('\n╔═══════════════════════════════════════════╗');
@@ -157,14 +214,31 @@ app.listen(PORT, () => {
   console.log(`\n✓ Serveur démarré sur le port ${PORT}`);
   console.log(`✓ Interface: http://localhost:${PORT}`);
   console.log(`✓ API Health: http://localhost:${PORT}/api/health`);
-  console.log(`✓ Endpoint principal: POST http://localhost:${PORT}/api/transform\n`);
+  console.log(`✓ Endpoint principal: POST http://localhost:${PORT}/api/transform`);
+  console.log(`✓ Rate limit: 10 requêtes / 15 minutes par IP`);
+  console.log(`✓ Nettoyage automatique: toutes les 30 minutes\n`);
 });
 
 // Gestion des erreurs globales
 process.on('uncaughtException', (error) => {
   console.error('❌ Erreur non gérée:', error);
+  process.exit(1);
 });
 
 process.on('unhandledRejection', (reason, promise) => {
   console.error('❌ Promesse rejetée non gérée:', reason);
+  process.exit(1);
+});
+
+// Nettoyage à l'arrêt du serveur
+process.on('SIGINT', () => {
+  console.log('\n🛑 Arrêt du serveur...');
+  cleanUpOldFiles();
+  process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+  console.log('\n🛑 Arrêt du serveur...');
+  cleanUpOldFiles();
+  process.exit(0);
 });
