@@ -98,7 +98,6 @@ async function analyzeCvWithGPT4(cvText, maxRetries = 3) {
           },
         ],
         response_format: { type: 'json_object' },
-        timeout: 120000, // 2 minutes timeout
       });
 
       const response = completion.choices[0]?.message?.content;
