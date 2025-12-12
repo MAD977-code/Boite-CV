@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love HIGHFI - Transformateur de CV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h1>I LOVE HIGHFI</h1>
+        <p class="subtitle">Transformateur de CV Professionnel</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>Transformez votre CV</h2>
+          <p>Uploadez votre CV (PDF ou Word) et générez un dossier de compétences au format HIGHFI</p>
+        </div>
+
+        <div class="card-body">
+          <form id="uploadForm" enctype="multipart/form-data">
+            <!-- File Upload -->
+            <div class="form-group">
+              <label for="cvFile" class="file-label">
+                <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <span id="fileLabel">Choisir un fichier CV (PDF ou Word)</span>
+              </label>
+              <input type="file" id="cvFile" name="cvFile" accept=".pdf,.doc,.docx" required>
+              <div id="fileInfo" class="file-info"></div>
+            </div>
+
+            <!-- Format Selection -->
+            <div class="form-group">
+              <label class="label-text">Format de sortie :</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="outputFormat" value="pdf" checked>
+                  <span>PDF</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="outputFormat" value="docx">
+                  <span>Word (.docx)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" class="btn-submit">
+              <span id="btnText">Transformer le CV</span>
+              <div id="btnLoader" class="loader" style="display: none;"></div>
+            </button>
+          </form>
+
+          <!-- Progress -->
+          <div id="progressSection" class="progress-section" style="display: none;">
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressText" class="progress-text">Traitement en cours...</p>
+          </div>
+
+          <!-- Messages -->
+          <div id="messageSection" class="message-section"></div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-icon">🤖</div>
+          <h3>Intelligence Artificielle</h3>
+          <p>Analyse automatique avec GPT-4</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎨</div>
+          <h3>Template HIGHFI</h3>
+          <p>Design professionnel et structuré</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔒</div>
+          <h3>Anonymisation</h3>
+          <p>Protection des données personnelles</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <h3>Export Multiple</h3>
+          <p>PDF ou Word selon vos besoins</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 HIGHFI - Tous droits réservés</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

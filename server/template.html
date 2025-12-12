@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV HIGHFI - {{INITIALES}}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      color: #000000;
+      background: #ffffff;
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 21cm;
+      margin: 0 auto;
+      padding: 1.5cm;
+    }
+
+    /* EN-TÊTE LOGO */
+    .header-logo {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 1.5cm;
+      padding: 20px 0;
+      border-bottom: 3px solid #DC2626;
+    }
+
+    .header-logo h1 {
+      font-size: 32pt;
+      font-weight: bold;
+      color: #991B1B;
+      letter-spacing: 2px;
+    }
+
+    /* SECTION IDENTITÉ */
+    .section-identite {
+      background: #f8fafc;
+      border-left: 6px solid #DC2626;
+      padding: 20px 25px;
+      margin-bottom: 25px;
+    }
+
+    .section-identite .initiales {
+      font-size: 28pt;
+      font-weight: bold;
+      color: #991B1B;
+      margin-bottom: 8px;
+    }
+
+    .section-identite .titre {
+      font-size: 16pt;
+      font-weight: 600;
+      color: #000000;
+      margin-bottom: 5px;
+    }
+
+    .section-identite .experience {
+      font-size: 12pt;
+      color: #DC2626;
+      font-weight: 500;
+    }
+
+    /* SECTIONS GÉNÉRALES */
+    .section {
+      margin-bottom: 25px;
+      page-break-inside: avoid;
+    }
+
+    .section-title {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #991B1B;
+      border-bottom: 2px solid #DC2626;
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* FORMATIONS */
+    .formation-item {
+      margin-bottom: 10px;
+      padding-left: 15px;
+      border-left: 2px solid #f8fafc;
+    }
+
+    .formation-item .titre-formation {
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .formation-item .ecole {
+      color: #DC2626;
+      font-style: italic;
+    }
+
+    .formation-item .annee {
+      color: #666666;
+      font-size: 9pt;
+    }
+
+    /* COMPÉTENCES TECHNIQUES */
+    .competences-techniques {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .competence-categorie {
+      margin-bottom: 8px;
+    }
+
+    .competence-categorie .categorie-nom {
+      font-weight: bold;
+      color: #991B1B;
+      margin-bottom: 3px;
+      font-size: 10pt;
+    }
+
+    .competence-categorie .competences-list {
+      color: #000000;
+      padding-left: 15px;
+      line-height: 1.5;
+    }
+
+    /* COMPÉTENCES FONCTIONNELLES */
+    .competences-fonctionnelles ul {
+      list-style-type: disc;
+      padding-left: 25px;
+      color: #000000;
+    }
+
+    .competences-fonctionnelles li {
+      margin-bottom: 5px;
+      line-height: 1.5;
+    }
+
+    /* LANGUES */
+    .langues-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .langue-item {
+      padding: 8px 15px;
+      background: #f8fafc;
+      border-left: 3px solid #DC2626;
+    }
+
+    .langue-item .langue-nom {
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .langue-item .langue-niveau {
+      color: #666666;
+      font-size: 9pt;
+    }
+
+    /* EXPÉRIENCES PROFESSIONNELLES */
+    .experience-item {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #DC2626;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .experience-header {
+      margin-bottom: 10px;
+    }
+
+    .experience-header .periode {
+      font-weight: bold;
+      color: #DC2626;
+      font-size: 11pt;
+    }
+
+    .experience-header .client {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #991B1B;
+      margin-top: 3px;
+    }
+
+    .experience-header .poste {
+      font-weight: 600;
+      color: #000000;
+      margin-top: 3px;
+    }
+
+    .experience-contexte {
+      margin: 10px 0;
+      padding: 10px;
+      background: #f8fafc;
+      border-radius: 4px;
+      font-style: italic;
+      color: #333333;
+    }
+
+    .experience-responsabilites {
+      margin: 10px 0;
+    }
+
+    .experience-responsabilites .label {
+      font-weight: bold;
+      color: #991B1B;
+      margin-bottom: 5px;
+    }
+
+    .experience-responsabilites ul {
+      list-style-type: disc;
+      padding-left: 25px;
+      color: #000000;
+    }
+
+    .experience-responsabilites li {
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+
+    .experience-environnement {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #DC2626;
+      font-size: 9pt;
+    }
+
+    .experience-environnement .label {
+      font-weight: bold;
+      color: #991B1B;
+    }
+
+    .experience-environnement .env-text {
+      color: #000000;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .container {
+        padding: 0;
+      }
+
+      .experience-item,
+      .section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- EN-TÊTE LOGO -->
+    <div class="header-logo">
+      <h1>HIGHFI</h1>
+    </div>
+
+    <!-- SECTION IDENTITÉ -->
+    <div class="section-identite">
+      <div class="initiales">{{INITIALES}}</div>
+      <div class="titre">{{TITRE}}</div>
+      <div class="experience">{{ANNEES_EXPERIENCE}} ans d'expérience</div>
+    </div>
+
+    <!-- FORMATIONS ET CERTIFICATIONS -->
+    {{#if formations}}
+    <div class="section">
+      <div class="section-title">Formations et Certifications</div>
+      <div class="formations-list">
+        {{FORMATIONS}}
+      </div>
+    </div>
+    {{/if}}
+
+    <!-- COMPÉTENCES -->
+    <div class="section">
+      <div class="section-title">Compétences</div>
+
+      <!-- Compétences Techniques -->
+      <div style="margin-bottom: 15px;">
+        <h3 style="font-size: 11pt; font-weight: bold; color: #000000; margin-bottom: 10px;">Compétences Techniques</h3>
+        <div class="competences-techniques">
+          {{COMPETENCES_TECHNIQUES}}
+        </div>
+      </div>
+
+      <!-- Compétences Fonctionnelles -->
+      {{#if competences_fonctionnelles}}
+      <div>
+        <h3 style="font-size: 11pt; font-weight: bold; color: #000000; margin-bottom: 10px;">Compétences Fonctionnelles</h3>
+        <div class="competences-fonctionnelles">
+          <ul>
+            {{COMPETENCES_FONCTIONNELLES}}
+          </ul>
+        </div>
+      </div>
+      {{/if}}
+    </div>
+
+    <!-- LANGUES -->
+    {{#if langues}}
+    <div class="section">
+      <div class="section-title">Langues</div>
+      <div class="langues-list">
+        {{LANGUES}}
+      </div>
+    </div>
+    {{/if}}
+
+    <!-- EXPÉRIENCES PROFESSIONNELLES -->
+    {{#if experiences}}
+    <div class="section">
+      <div class="section-title">Expériences Professionnelles</div>
+      <div class="experiences-list">
+        {{EXPERIENCES}}
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</body>
+</html>
