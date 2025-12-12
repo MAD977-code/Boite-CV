@@ -1,25 +1,13 @@
 const puppeteer = require('puppeteer-core');
-const chromeLauncher = require('chrome-launcher');
+const { execSync } = require('child_process');
+const fs = require('fs');
 
 /**
  * Trouve le chemin de Chrome/Chromium sur le système
  * @returns {Promise<string>} - Chemin vers l'exécutable Chrome
  */
 async function findChrome() {
-  try {
-    // Tente de trouver Chrome avec chrome-launcher
-    const chromePath = chromeLauncher.Launcher.getInstallations()[0];
-    if (chromePath) {
-      return chromePath;
-    }
-  } catch (error) {
-    console.warn('chrome-launcher n\'a pas trouvé Chrome:', error.message);
-  }
-
   // Chemins courants selon l'OS
-  const { execSync } = require('child_process');
-  const fs = require('fs');
-
   const possiblePaths = [
     // Linux
     '/usr/bin/google-chrome',
@@ -29,10 +17,14 @@ async function findChrome() {
     // macOS
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    // Variables d'environnement
+    process.env.CHROME_PATH,
+    process.env.PUPPETEER_EXECUTABLE_PATH,
   ];
 
+  // Vérifie les chemins
   for (const path of possiblePaths) {
-    if (fs.existsSync(path)) {
+    if (path && fs.existsSync(path)) {
       return path;
     }
   }
@@ -50,7 +42,10 @@ async function findChrome() {
   }
 
   throw new Error(
-    'Chrome/Chromium introuvable. Installez Chrome ou Chromium: sudo apt-get install chromium-browser'
+    'Chrome/Chromium introuvable. Solutions:\n' +
+    '  1. Installez Chrome: sudo apt-get install chromium-browser\n' +
+    '  2. Définissez CHROME_PATH dans .env\n' +
+    '  3. Utilisez le format DOCX à la place de PDF'
   );
 }
 
