@@ -20,7 +20,7 @@ async function generateDocx(data) {
         spacing: { after: 400 },
         border: {
           bottom: {
-            color: 'DC2626',
+            color: '2563EB',
             space: 1,
             style: BorderStyle.SINGLE,
             size: 24,
@@ -37,14 +37,14 @@ async function generateDocx(data) {
             text: data.identite.initiales,
             bold: true,
             size: 56,
-            color: '991B1B',
+            color: '1E40AF',
           }),
         ],
         spacing: { before: 200, after: 100 },
         shading: { fill: 'f8fafc' },
         border: {
           left: {
-            color: 'DC2626',
+            color: '2563EB',
             space: 1,
             style: BorderStyle.SINGLE,
             size: 48,
@@ -67,7 +67,7 @@ async function generateDocx(data) {
           new TextRun({
             text: `${data.identite.annees_experience} ans d'expérience`,
             size: 24,
-            color: 'DC2626',
+            color: '2563EB',
             bold: true,
           }),
         ],
@@ -85,7 +85,7 @@ async function generateDocx(data) {
           spacing: { before: 200, after: 150 },
           border: {
             bottom: {
-              color: 'DC2626',
+              color: '2563EB',
               space: 1,
               style: BorderStyle.SINGLE,
               size: 12,
@@ -104,7 +104,7 @@ async function generateDocx(data) {
           }),
           new Paragraph({
             children: [
-              new TextRun({ text: formation.ecole, italics: true, color: 'DC2626' }),
+              new TextRun({ text: formation.ecole, italics: true, color: '2563EB' }),
             ],
             spacing: { after: 50 },
           }),
@@ -126,7 +126,7 @@ async function generateDocx(data) {
         spacing: { before: 200, after: 150 },
         border: {
           bottom: {
-            color: 'DC2626',
+            color: '2563EB',
             space: 1,
             style: BorderStyle.SINGLE,
             size: 12,
@@ -161,7 +161,7 @@ async function generateDocx(data) {
         sections.push(
           new Paragraph({
             children: [
-              new TextRun({ text: `${cat}: `, bold: true, color: '991B1B' }),
+              new TextRun({ text: `${cat}: `, bold: true, color: '1E40AF' }),
               new TextRun({ text: data.competences.techniques[cat].join(', ') }),
             ],
             spacing: { after: 100 },
@@ -199,7 +199,7 @@ async function generateDocx(data) {
           spacing: { before: 200, after: 150 },
           border: {
             bottom: {
-              color: 'DC2626',
+              color: '2563EB',
               space: 1,
               style: BorderStyle.SINGLE,
               size: 12,
@@ -230,7 +230,7 @@ async function generateDocx(data) {
           spacing: { before: 200, after: 150 },
           border: {
             bottom: {
-              color: 'DC2626',
+              color: '2563EB',
               space: 1,
               style: BorderStyle.SINGLE,
               size: 12,
@@ -243,13 +243,13 @@ async function generateDocx(data) {
         sections.push(
           new Paragraph({
             children: [
-              new TextRun({ text: exp.periode, bold: true, color: 'DC2626' }),
+              new TextRun({ text: exp.periode, bold: true, color: '2563EB' }),
             ],
             spacing: { before: 150, after: 50 },
           }),
           new Paragraph({
             children: [
-              new TextRun({ text: exp.client, bold: true, size: 24, color: '991B1B' }),
+              new TextRun({ text: exp.client, bold: true, size: 24, color: '1E40AF' }),
             ],
             spacing: { after: 50 },
           }),
@@ -277,7 +277,7 @@ async function generateDocx(data) {
           sections.push(
             new Paragraph({
               children: [
-                new TextRun({ text: 'Responsabilités :', bold: true, color: '991B1B' }),
+                new TextRun({ text: 'Responsabilités :', bold: true, color: '1E40AF' }),
               ],
               spacing: { before: 100, after: 50 },
             })
@@ -297,7 +297,7 @@ async function generateDocx(data) {
           sections.push(
             new Paragraph({
               children: [
-                new TextRun({ text: 'Environnement technique : ', bold: true, color: '991B1B' }),
+                new TextRun({ text: 'Environnement technique : ', bold: true, color: '1E40AF' }),
                 new TextRun({ text: exp.environnement }),
               ],
               spacing: { before: 100, after: 150 },
